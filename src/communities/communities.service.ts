@@ -26,8 +26,16 @@ export class CommunitiesService {
     return community;
   }
 
-  findAll(): Community[] {
-    return this.communities;
+  findAll(search?: string): Community[] {
+    if (!search) {
+      return this.communities;
+    }
+    const term = search.toLowerCase();
+    return this.communities.filter(
+      (c) =>
+        c.name.toLowerCase().includes(term) ||
+        (c.description ?? '').toLowerCase().includes(term),
+    );
   }
 
   findOne(id: string): Community {

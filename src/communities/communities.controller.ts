@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { CommunitiesService } from './communities.service';
 import { CreateCommunityDto } from './dto/create-community.dto';
@@ -22,8 +23,8 @@ export class CommunitiesController {
   }
 
   @Get()
-  findAll() {
-    return this.communitiesService.findAll();
+  findAll(@Query('search') search?: string) {
+    return this.communitiesService.findAll(search);
   }
 
   @Get(':id')
